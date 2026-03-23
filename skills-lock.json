@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "ai-video-generation": {
+      "source": "inference-sh-9/skills",
+      "sourceType": "github",
+      "computedHash": "cf7e8dbcb12ddb9149e7783683a6976c11290636ad8a9cb5cb3f691c6af0cb40"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+    }
+  }
+}

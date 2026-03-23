@@ -1,0 +1,407 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background 0.5s ease, border-color 0.5s ease, transform 0.4s ease, box-shadow 0.5s ease;
+}
+
+/* Top gilt accent line */
+.nav::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--gilt) 30%, var(--gilt-bright) 50%, var(--gilt) 70%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.nav.scrolled::before {
+    opacity: 1;
+}
+
+.nav.scrolled {
+    background: rgba(248, 245, 239, 0.96);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.18);
+    box-shadow: 0 1px 0 rgba(176, 141, 87, 0.1), 0 8px 48px rgba(11, 21, 32, 0.08);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+}
+
+.nav.hidden {
+    transform: translateY(-110%);
+}
+
+.inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 80px;
+    border-bottom: 1px solid rgba(212, 203, 191, 0.5);
+    transition: border-color 0.5s ease;
+}
+
+.nav.scrolled .inner {
+    border-bottom-color: transparent;
+}
+
+/* ─── Logo ──────────────────────────────────────── */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logoMark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--gilt);
+    color: var(--obsidian);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background 0.3s ease, transform 0.4s var(--ease-spring);
+}
+
+.logo:hover .logoMark {
+    background: var(--gilt-bright);
+    transform: rotate(-6deg) scale(1.08);
+}
+
+.logoSeparator {
+    width: 1px;
+    height: 24px;
+    background: var(--linen-dark);
+    opacity: 0.6;
+}
+
+.logoText {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.95);
+    letter-spacing: 0.08em;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+.logo:hover .logoText {
+    color: var(--gilt-bright);
+}
+
+.nav.scrolled .logoText {
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+/* ─── Nav Links ──────────────────────────────────── */
+.links {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    list-style: none;
+}
+
+.link {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gilt-bright);
+    transition: width 0.4s var(--ease-out);
+}
+
+.link:hover,
+.link.active {
+    color: #ffffff;
+}
+
+.link:hover::after,
+.link.active::after {
+    width: 100%;
+}
+
+.nav.scrolled .link {
+    color: var(--text-secondary);
+    text-shadow: none;
+}
+
+.nav.scrolled .link:hover,
+.nav.scrolled .link.active {
+    color: var(--text-primary);
+}
+
+/* ─── CTA ────────────────────────────────────────── */
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 26px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.95);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cta:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.9);
+    color: #ffffff;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.2);
+}
+
+.nav.scrolled .cta {
+    border-color: rgba(24, 24, 31, 0.2);
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+.nav.scrolled .cta:hover {
+    background: var(--obsidian);
+    border-color: var(--obsidian);
+    color: var(--cream);
+    box-shadow: 0 6px 28px rgba(11, 21, 32, 0.22);
+}
+
+/* ─── Dashboard icon btn ─────────────────────────── */
+.dashBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    text-shadow: none;
+    flex-shrink: 0;
+}
+
+.dashBtn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.9);
+    transform: scale(1.08);
+}
+
+.nav.scrolled .dashBtn {
+    border-color: rgba(24, 24, 31, 0.2);
+    color: var(--text-primary);
+}
+
+.nav.scrolled .dashBtn:hover {
+    background: var(--obsidian);
+    border-color: var(--obsidian);
+    color: var(--cream);
+}
+
+/* ─── Burger ─────────────────────────────────────── */
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    z-index: 1010;
+}
+
+.burger span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.9);
+    transition: transform 0.35s ease, opacity 0.35s ease, width 0.35s ease, background 0.3s ease;
+    transform-origin: center;
+}
+
+.nav.scrolled .burger span {
+    background: var(--text-primary);
+}
+
+.burger span:nth-child(3) {
+    width: 16px;
+}
+
+.burger:hover span:nth-child(3) {
+    width: 24px;
+}
+
+.burger.open span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.burger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.burger.open span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+    width: 24px;
+}
+
+/* ─── Mobile Menu ────────────────────────────────── */
+.mobileMenu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(360px, 90vw);
+    height: 100dvh;
+    background: var(--obsidian);
+    border-left: 1px solid rgba(176, 141, 87, 0.12);
+    z-index: 1005;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 80px 56px;
+    transform: translateX(100%);
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mobileMenu::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gilt));
+}
+
+.mobileMenu.mobileOpen {
+    transform: translateX(0);
+}
+
+.mobileLink {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: rgba(248, 245, 239, 0.6);
+    text-decoration: none;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    opacity: 0;
+    animation: slideInMenu 0.45s ease forwards;
+    letter-spacing: -0.01em;
+}
+
+.mobileMenu.mobileOpen .mobileLink {
+    opacity: 1;
+}
+
+.mobileLink:hover {
+    color: var(--gilt-bright);
+    padding-left: 10px;
+}
+
+.mobileCta {
+    margin-top: 40px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gilt);
+    text-decoration: none;
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    padding: 16px 28px;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    display: block;
+}
+
+.mobileCta:hover {
+    background: var(--gilt);
+    color: var(--obsidian);
+    border-color: var(--gilt);
+}
+
+/* ─── Overlay ────────────────────────────────────── */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 21, 32, 0.65);
+    z-index: 1004;
+    backdrop-filter: blur(6px);
+}
+
+@keyframes slideInMenu {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ─── Responsive ─────────────────────────────────── */
+@media (max-width: 1024px) {
+    .links {
+        gap: 32px;
+    }
+
+    .inner {
+        padding: 0 40px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .links,
+    .cta {
+        display: none;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .inner {
+        padding: 0 24px;
+        height: 68px;
+    }
+}

@@ -1,0 +1,709 @@
+/* ════════════════════════════════════════
+   PROPERTY DETAIL PAGE
+════════════════════════════════════════ */
+
+/* ── Gallery ── */
+.galleryWrap {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--obsidian);
+}
+
+.galleryMain {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.galleryMain:hover {
+    transform: scale(1.02);
+}
+
+.galleryVeil {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(11, 21, 32, 0.5) 0%, transparent 30%, transparent 60%, rgba(11, 21, 32, 0.75) 100%),
+        linear-gradient(90deg, rgba(11, 21, 32, 0.3) 0%, transparent 50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.galleryBadge {
+    position: absolute;
+    top: 32px;
+    left: 60px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.galleryTag {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    background: var(--gilt);
+    padding: 6px 16px;
+}
+
+.galleryLabel {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(11, 21, 32, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 6px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.galleryNav {
+    position: absolute;
+    bottom: 32px;
+    right: 60px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.galleryNavBtn {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(11, 21, 32, 0.4);
+    backdrop-filter: blur(12px);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.galleryNavBtn:hover {
+    background: var(--gilt);
+    border-color: var(--gilt);
+    transform: scale(1.08);
+}
+
+.galleryCount {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.6);
+    min-width: 40px;
+    text-align: center;
+}
+
+.galleryThumbs {
+    position: absolute;
+    bottom: 32px;
+    left: 60px;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+}
+
+.galleryThumb {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    opacity: 0.55;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+}
+
+.galleryThumb:hover,
+.galleryThumb.active {
+    opacity: 1;
+    border-color: var(--gilt);
+}
+
+.galleryPriceBadge {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    background: rgba(11, 21, 32, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(176, 141, 87, 0.25);
+    padding: 16px 40px;
+    text-align: center;
+}
+
+.galleryPrice {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--gilt-bright);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.galleryPriceLabel {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-top: 4px;
+}
+
+/* ── Back link ── */
+.backLink {
+    position: absolute;
+    top: 28px;
+    right: 60px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.backLink:hover {
+    color: var(--gilt-bright);
+}
+
+/* ── Main Layout ── */
+.main {
+    background: var(--cream);
+    padding: 80px 0 140px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 80px;
+    align-items: start;
+}
+
+/* ── LEFT COLUMN ── */
+.left {}
+
+.titleRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 48px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--linen);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.eyebrowType {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gilt);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.locationRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-tertiary);
+    font-size: 0.82rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+/* ── Specs Bar ── */
+.specsBar {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 52px;
+    border: 1px solid var(--linen);
+}
+
+.specItem {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 28px 20px;
+    border-right: 1px solid var(--linen);
+    transition: background 0.3s ease;
+}
+
+.specItem:last-child {
+    border-right: none;
+}
+
+.specItem:hover {
+    background: var(--parchment);
+}
+
+.specVal {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.specLabel {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+/* ── Description ── */
+.section {
+    margin-bottom: 52px;
+}
+
+.sectionTitle {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--linen);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sectionTitle::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gilt);
+    flex-shrink: 0;
+}
+
+.descP {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.descP:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Amenities ── */
+.amenityGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.amenityItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--white);
+    border: 1px solid var(--linen);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 0.02em;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.amenityItem:hover {
+    border-color: rgba(176, 141, 87, 0.3);
+    background: var(--gilt-muted);
+}
+
+.amenityDot {
+    width: 6px;
+    height: 6px;
+    background: var(--gilt);
+    flex-shrink: 0;
+}
+
+/* ── Map placeholder ── */
+.mapPlaceholder {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(145deg, var(--obsidian-mid), var(--obsidian));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(176, 141, 87, 0.12);
+}
+
+.mapLabel {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(176, 141, 87, 0.5);
+}
+
+/* ── RIGHT COLUMN — Sticky Sidebar ── */
+.sidebar {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contactCard {
+    background: var(--obsidian);
+    padding: 40px 36px;
+    border: 1px solid rgba(176, 141, 87, 0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.contactCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gilt), transparent);
+}
+
+.contactCardTitle {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.contactCardSub {
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: rgba(176, 141, 87, 0.6);
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+}
+
+.contactInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(176, 141, 87, 0.18);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 300;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.contactInput::placeholder {
+    color: rgba(248, 245, 239, 0.3);
+}
+
+.contactInput:focus {
+    border-color: var(--gilt);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.contactTextarea {
+    resize: none;
+    height: 100px;
+}
+
+.contactBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    background: var(--gilt);
+    color: var(--obsidian);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.3s ease;
+}
+
+.contactBtn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gilt-bright);
+    transform: translateX(-101%);
+    transition: transform 0.4s var(--ease-out);
+    z-index: 0;
+}
+
+.contactBtn:hover::after {
+    transform: translateX(0);
+}
+
+.contactBtn:hover {
+    box-shadow: 0 12px 40px rgba(176, 141, 87, 0.3);
+    transform: translateY(-2px);
+}
+
+.contactBtn span,
+.contactBtn svg {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Agent Card ── */
+.agentCard {
+    background: var(--white);
+    border: 1px solid var(--linen);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.agentAvatar {
+    width: 56px;
+    height: 56px;
+    background: var(--gilt-pale);
+    border: 1px solid rgba(176, 141, 87, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gilt);
+}
+
+.agentInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.agentName {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.agentTitle {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gilt);
+}
+
+.agentActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.agentBtn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--linen);
+    background: transparent;
+    color: var(--text-secondary);
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.agentBtn:hover {
+    border-color: var(--gilt);
+    color: var(--gilt);
+    background: var(--gilt-muted);
+}
+
+/* ── Save / Like bar ── */
+.actionBar {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--linen);
+}
+
+.actionBarBtn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-right: 1px solid var(--linen);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.actionBarBtn:last-child {
+    border-right: none;
+}
+
+.actionBarBtn:hover,
+.actionBarBtn.active {
+    background: var(--gilt-muted);
+    color: var(--gilt);
+}
+
+/* ── Key details pill list ── */
+.detailsList {
+    background: var(--parchment);
+    border: 1px solid var(--linen);
+    padding: 24px 28px;
+}
+
+.detailsTitle {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gilt);
+    margin-bottom: 18px;
+}
+
+.detailsRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--linen);
+    font-size: 0.78rem;
+}
+
+.detailsRow:last-child {
+    border-bottom: none;
+}
+
+.detailsKey {
+    font-weight: 300;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+}
+
+.detailsVal {
+    font-weight: 400;
+    color: var(--text-primary);
+    text-align: right;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+    .layout {
+        grid-template-columns: 1fr 340px;
+        gap: 52px;
+    }
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .galleryWrap {
+        height: 55vw;
+        min-height: 320px;
+    }
+
+    .galleryThumbs {
+        display: none;
+    }
+
+    .galleryPriceBadge {
+        bottom: 80px;
+    }
+
+    .amenityGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galleryBadge,
+    .backLink {
+        left: 24px;
+        right: 24px;
+    }
+}

@@ -1,0 +1,391 @@
+/* Fonts loaded via next/font/google in layout.tsx */
+
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Palette — Parchment / Obsidian / Gilt ── */
+  --cream: #f8f5ef;
+  --parchment: #f0ebe0;
+  --linen: #e8e1d4;
+  --linen-dark: #d4cbbf;
+  --obsidian: #0b1520;
+  --obsidian-mid: #162030;
+  --obsidian-light: #1d2d3e;
+  --gilt: #b08d57;
+  --gilt-bright: #c9a96e;
+  --gilt-pale: #ede3cf;
+  --gilt-muted: rgba(176, 141, 87, 0.15);
+  --white: #ffffff;
+  --text-primary: #18181f;
+  --text-secondary: #5a5a6a;
+  --text-tertiary: #8a8a9a;
+
+  /* ── Typography ── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* ── Spacing ── */
+  --section-gap: 140px;
+  --nav-h: 80px;
+  --container-max: 1440px;
+  --gutter: 60px;
+
+  /* ── Curves ── */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--linen);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gilt);
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: var(--gilt);
+  color: var(--cream);
+}
+
+/* ─── Typography Scale ──────────────────────────────────────── */
+.display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 7.5rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.8vw, 4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gilt);
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: var(--obsidian);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--obsidian);
+  cursor: pointer;
+  transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gilt);
+  transform: translateX(-101%);
+  transition: transform 0.4s var(--ease-out);
+  z-index: 0;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(0);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 40px rgba(11, 21, 32, 0.28);
+  transform: translateY(-2px);
+}
+
+.btn-primary span,
+.btn-primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 32px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(24, 24, 31, 0.22);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn-ghost::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gilt);
+  transform: translateX(-101%);
+  transition: transform 0.4s var(--ease-out);
+  z-index: 0;
+}
+
+.btn-ghost:hover::after {
+  transform: translateX(0);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gilt);
+  color: var(--obsidian);
+  box-shadow: 0 12px 40px rgba(176, 141, 87, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-ghost span,
+.btn-ghost svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Gold-framed button (for use on dark backgrounds) ── */
+.btn-gilt {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--gilt-bright);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--gilt);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.3s var(--ease);
+}
+
+.btn-gilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gilt);
+  transform: translateX(-101%);
+  transition: transform 0.4s var(--ease-out);
+  z-index: 0;
+}
+
+.btn-gilt:hover::after {
+  transform: translateX(0);
+}
+
+.btn-gilt:hover {
+  color: var(--obsidian);
+  box-shadow: 0 12px 40px rgba(176, 141, 87, 0.28);
+  transform: translateY(-2px);
+}
+
+.btn-gilt span,
+.btn-gilt svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Ornamental Rule ───────────────────────────────────────── */
+.gilt-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gilt);
+  flex-shrink: 0;
+}
+
+.gilt-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gilt), transparent);
+  opacity: 0.4;
+}
+
+/* ─── Section Container ─────────────────────────────────────── */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 40px;
+  }
+
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  :root {
+    --gutter: 24px;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes ruleGrow {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+
+  to {
+    width: 40px;
+    opacity: 1;
+  }
+}
+
+/* ─── Animation Utilities ───────────────────────────────────── */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.25s;
+}
+
+.delay-3 {
+  animation-delay: 0.4s;
+}
+
+.delay-4 {
+  animation-delay: 0.6s;
+}
+
+.delay-5 {
+  animation-delay: 0.8s;
+}
+
+.delay-6 {
+  animation-delay: 1s;
+}
